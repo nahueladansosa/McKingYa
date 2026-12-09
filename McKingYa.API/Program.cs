@@ -107,6 +107,7 @@ app.MapPost("/api/pedidos/vista-previa", async (PedidoEntrada pedido, ServicioPe
 {
     try { return Results.Ok(await servicio.VistaPrevia(pedido)); }
     catch (ArgumentException e) { return Results.BadRequest(e.Message); }
+    catch (KeyNotFoundException e) { return Results.NotFound(e.Message); }
     catch (InvalidOperationException e) { return Results.Conflict(e.Message); }
 });
 
