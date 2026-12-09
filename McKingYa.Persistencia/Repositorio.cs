@@ -101,6 +101,7 @@ public class Repositorio : IRepositorio
     public async Task<int> GuardarItem(Item item)
     {
         using var db = _conexion.Crear();
+        db.Open();
         using var tx = db.BeginTransaction();
         try
         {
@@ -129,6 +130,7 @@ public class Repositorio : IRepositorio
     public async Task<bool> ActualizarItem(Item item)
     {
         using var db = _conexion.Crear();
+        db.Open();
         using var tx = db.BeginTransaction();
         try
         {
