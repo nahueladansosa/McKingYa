@@ -7,16 +7,40 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-unit-tests:
+  build-and-tests:
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: testpass
+          MYSQL_DATABASE: mckingya
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -ptestpass"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      MCKINGYA_TEST_CONNECTION: Server=127.0.0.1;Port=3306;Database=mckingya;User ID=root;Password=testpass;
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Install MySQL client
+        run: sudo apt-get update && sudo apt-get install -y mysql-client
+      - name: Prepare database
+        run: |
+          mysql -h 127.0.0.1 -uroot -ptestpass < BaseDatos/01_ddl.sql
+          mysql -h 127.0.0.1 -uroot -ptestpass < BaseDatos/02_procedimientos.sql
+          mysql -h 127.0.0.1 -uroot -ptestpass < BaseDatos/03_datos_prueba.sql
       - name: Restore
         run: dotnet restore McKingYa.sln
       - name: Build
         run: dotnet build McKingYa.sln --no-restore
       - name: Unit tests
         run: dotnet test McKingYa.Pruebas/McKingYa.Pruebas.csproj --no-build --verbosity normal
+      - name: MySQL integration tests
+        run: dotnet test McKingYa.Pruebas.Integracion/McKingYa.Pruebas.Integracion.csproj --no-build --verbosity normal
