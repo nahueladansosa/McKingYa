@@ -41,8 +41,10 @@ public class Repositorio : IRepositorio
     public async Task<bool> ActualizarCadena(Cadena cadena)
     {
         using var db = _conexion.Crear();
-        var filas = await db.ExecuteAsync("sp_actualizar_cadena", new { p_id = cadena.Id, p_nombre = cadena.Nombre, p_descripcion = cadena.Descripcion, p_activa = cadena.Activa }, commandType: CommandType.StoredProcedure);
-        return filas > 0;
+        var existe = await db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM cadenas WHERE id=@id", new { id = cadena.Id });
+        if (existe == 0) return false;
+        await db.ExecuteAsync("sp_actualizar_cadena", new { p_id = cadena.Id, p_nombre = cadena.Nombre, p_descripcion = cadena.Descripcion, p_activa = cadena.Activa }, commandType: CommandType.StoredProcedure);
+        return true;
     }
 
     public async Task<IEnumerable<Categoria>> ListarCategorias(int cadenaId, bool incluirInactivas)
@@ -72,8 +74,10 @@ public class Repositorio : IRepositorio
     public async Task<bool> ActualizarCategoria(Categoria categoria)
     {
         using var db = _conexion.Crear();
-        var filas = await db.ExecuteAsync("sp_actualizar_categoria", new { p_id = categoria.Id, p_nombre = categoria.Nombre, p_activa = categoria.Activa }, commandType: CommandType.StoredProcedure);
-        return filas > 0;
+        var existe = await db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM categorias WHERE id=@id", new { id = categoria.Id });
+        if (existe == 0) return false;
+        await db.ExecuteAsync("sp_actualizar_categoria", new { p_id = categoria.Id, p_nombre = categoria.Nombre, p_activa = categoria.Activa }, commandType: CommandType.StoredProcedure);
+        return true;
     }
 
     public async Task<IEnumerable<Item>> ListarItems(int cadenaId, string? busqueda, int? categoriaId, bool incluirNoDisponibles)
@@ -128,12 +132,13 @@ public class Repositorio : IRepositorio
         using var tx = db.BeginTransaction();
         try
         {
-            var filas = await db.ExecuteAsync("sp_actualizar_item", new { p_id = item.Id, p_categoria_id = item.CategoriaId, p_nombre = item.Nombre, p_tipo = item.Tipo, p_precio = item.Precio, p_imagen_url = item.ImagenUrl, p_disponible = item.Disponible }, tx, commandType: CommandType.StoredProcedure);
-            if (filas == 0)
+            var existe = await db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM items WHERE id=@id", new { id = item.Id }, tx);
+            if (existe == 0)
             {
                 tx.Rollback();
                 return false;
             }
+            await db.ExecuteAsync("sp_actualizar_item", new { p_id = item.Id, p_categoria_id = item.CategoriaId, p_nombre = item.Nombre, p_tipo = item.Tipo, p_precio = item.Precio, p_imagen_url = item.ImagenUrl, p_disponible = item.Disponible }, tx, commandType: CommandType.StoredProcedure);
             await db.ExecuteAsync("DELETE FROM combo_componentes WHERE combo_id=@id", new { id = item.Id }, tx);
             await GuardarComponentes(db, tx, item.Id, item.Componentes);
             tx.Commit();
