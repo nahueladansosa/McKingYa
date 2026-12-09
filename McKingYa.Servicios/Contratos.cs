@@ -7,6 +7,7 @@ public interface IRepositorio
     Task<int> GuardarCadena(Cadena cadena);
     Task<bool> ActualizarCadena(Cadena cadena);
     Task<IEnumerable<Categoria>> ListarCategorias(int cadenaId, bool incluirInactivas);
+    Task<Categoria?> ObtenerCategoria(int id);
     Task<int> GuardarCategoria(Categoria categoria);
     Task<bool> ActualizarCategoria(Categoria categoria);
     Task<IEnumerable<Item>> ListarItems(int cadenaId, string? busqueda, int? categoriaId, bool incluirNoDisponibles);
