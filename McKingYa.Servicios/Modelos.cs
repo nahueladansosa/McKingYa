@@ -26,6 +26,7 @@ public class Item
     public decimal Precio { get; set; }
     public string? ImagenUrl { get; set; }
     public bool Disponible { get; set; }
+    public List<ComponenteCombo> Componentes { get; set; } = new();
 }
 
 public class ComponenteCombo
