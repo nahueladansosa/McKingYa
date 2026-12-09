@@ -15,8 +15,10 @@
     </PackageReference>
     <PackageReference Include="Dapper" Version="2.1.66" />
     <PackageReference Include="MySqlConnector" Version="2.4.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../McKingYa.Persistencia/McKingYa.Persistencia.csproj" />
+    <ProjectReference Include="../McKingYa.API/McKingYa.API.csproj" />
   </ItemGroup>
 </Project>
