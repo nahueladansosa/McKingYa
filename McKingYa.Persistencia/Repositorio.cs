@@ -1,3 +1,5 @@
+using System.Data;
+using System.Text.Json;
 using Dapper;
 using McKingYa.Servicios;
 
@@ -6,7 +8,11 @@ namespace McKingYa.Persistencia;
 public class Repositorio : IRepositorio
 {
     private readonly Conexion _conexion;
-    public Repositorio(Conexion conexion) { _conexion = conexion; }
+
+    public Repositorio(Conexion conexion)
+    {
+        _conexion = conexion;
+    }
 
     public async Task<IEnumerable<Cadena>> ListarCadenas(bool incluirInactivas)
     {
@@ -20,16 +26,23 @@ public class Repositorio : IRepositorio
         return await db.QueryFirstOrDefaultAsync<Cadena>("SELECT id, nombre, descripcion, activa AS Activa FROM cadenas WHERE id=@id", new { id });
     }
 
-    public async Task<int> GuardarCadena(Cadena c)
+    public async Task<int> GuardarCadena(Cadena cadena)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteScalarAsync<int>("INSERT INTO cadenas(nombre, descripcion, activa) VALUES(@Nombre,@Descripcion,@Activa); SELECT LAST_INSERT_ID();", c);
+        var parametros = new DynamicParameters();
+        parametros.Add("p_nombre", cadena.Nombre);
+        parametros.Add("p_descripcion", cadena.Descripcion);
+        parametros.Add("p_activa", cadena.Activa);
+        parametros.Add("p_id", dbType: DbType.Int32, direction: ParameterDirection.Output);
+        await db.ExecuteAsync("sp_guardar_cadena", parametros, commandType: CommandType.StoredProcedure);
+        return parametros.Get<int>("p_id");
     }
 
-    public async Task<bool> ActualizarCadena(Cadena c)
+    public async Task<bool> ActualizarCadena(Cadena cadena)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteAsync("UPDATE cadenas SET nombre=@Nombre, descripcion=@Descripcion, activa=@Activa WHERE id=@Id", c) > 0;
+        var filas = await db.ExecuteAsync("sp_actualizar_cadena", new { p_id = cadena.Id, p_nombre = cadena.Nombre, p_descripcion = cadena.Descripcion, p_activa = cadena.Activa }, commandType: CommandType.StoredProcedure);
+        return filas > 0;
     }
 
     public async Task<IEnumerable<Categoria>> ListarCategorias(int cadenaId, bool incluirInactivas)
@@ -38,40 +51,105 @@ public class Repositorio : IRepositorio
         return await db.QueryAsync<Categoria>("SELECT id, cadena_id AS CadenaId, nombre, activa AS Activa FROM categorias WHERE cadena_id=@cadenaId AND (@incluir=1 OR activa=1)", new { cadenaId, incluir = incluirInactivas });
     }
 
-    public async Task<int> GuardarCategoria(Categoria c)
+    public async Task<Categoria?> ObtenerCategoria(int id)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteScalarAsync<int>("INSERT INTO categorias(cadena_id,nombre,activa) VALUES(@CadenaId,@Nombre,@Activa); SELECT LAST_INSERT_ID();", c);
+        return await db.QueryFirstOrDefaultAsync<Categoria>("SELECT id, cadena_id AS CadenaId, nombre, activa AS Activa FROM categorias WHERE id=@id", new { id });
     }
 
-    public async Task<bool> ActualizarCategoria(Categoria c)
+    public async Task<int> GuardarCategoria(Categoria categoria)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteAsync("UPDATE categorias SET nombre=@Nombre, activa=@Activa WHERE id=@Id", c) > 0;
+        var parametros = new DynamicParameters();
+        parametros.Add("p_cadena_id", categoria.CadenaId);
+        parametros.Add("p_nombre", categoria.Nombre);
+        parametros.Add("p_activa", categoria.Activa);
+        parametros.Add("p_id", dbType: DbType.Int32, direction: ParameterDirection.Output);
+        await db.ExecuteAsync("sp_guardar_categoria", parametros, commandType: CommandType.StoredProcedure);
+        return parametros.Get<int>("p_id");
+    }
+
+    public async Task<bool> ActualizarCategoria(Categoria categoria)
+    {
+        using var db = _conexion.Crear();
+        var filas = await db.ExecuteAsync("sp_actualizar_categoria", new { p_id = categoria.Id, p_nombre = categoria.Nombre, p_activa = categoria.Activa }, commandType: CommandType.StoredProcedure);
+        return filas > 0;
     }
 
     public async Task<IEnumerable<Item>> ListarItems(int cadenaId, string? busqueda, int? categoriaId, bool incluirNoDisponibles)
     {
         using var db = _conexion.Crear();
-        return await db.QueryAsync<Item>("SELECT id, cadena_id AS CadenaId, categoria_id AS CategoriaId, nombre, tipo, precio, imagen_url AS ImagenUrl, disponible AS Disponible FROM items WHERE cadena_id=@cadenaId AND (@incluir=1 OR disponible=1) AND (@categoriaId IS NULL OR categoria_id=@categoriaId) AND (@busqueda IS NULL OR nombre LIKE CONCAT('%',@busqueda,'%'))", new { cadenaId, busqueda, categoriaId, incluir = incluirNoDisponibles });
+        var items = (await db.QueryAsync<Item>("SELECT id, cadena_id AS CadenaId, categoria_id AS CategoriaId, nombre, tipo, precio, imagen_url AS ImagenUrl, disponible AS Disponible FROM items WHERE cadena_id=@cadenaId AND (@incluir=1 OR disponible=1) AND (@categoriaId IS NULL OR categoria_id=@categoriaId) AND (@busqueda IS NULL OR nombre LIKE CONCAT('%',@busqueda,'%'))", new { cadenaId, busqueda, categoriaId, incluir = incluirNoDisponibles })).ToList();
+        foreach (var item in items)
+            item.Componentes = (await db.QueryAsync<ComponenteCombo>("SELECT producto_id AS ProductoId, cantidad FROM combo_componentes WHERE combo_id=@id", new { id = item.Id })).ToList();
+        return items;
     }
 
     public async Task<Item?> ObtenerItem(int id)
     {
         using var db = _conexion.Crear();
-        return await db.QueryFirstOrDefaultAsync<Item>("SELECT id, cadena_id AS CadenaId, categoria_id AS CategoriaId, nombre, tipo, precio, imagen_url AS ImagenUrl, disponible AS Disponible FROM items WHERE id=@id", new { id });
+        var item = await db.QueryFirstOrDefaultAsync<Item>("SELECT id, cadena_id AS CadenaId, categoria_id AS CategoriaId, nombre, tipo, precio, imagen_url AS ImagenUrl, disponible AS Disponible FROM items WHERE id=@id", new { id });
+        if (item != null)
+            item.Componentes = (await db.QueryAsync<ComponenteCombo>("SELECT producto_id AS ProductoId, cantidad FROM combo_componentes WHERE combo_id=@id", new { id })).ToList();
+        return item;
     }
 
-    public async Task<int> GuardarItem(Item i)
+    public async Task<int> GuardarItem(Item item)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteScalarAsync<int>("INSERT INTO items(cadena_id,categoria_id,nombre,tipo,precio,imagen_url,disponible) VALUES(@CadenaId,@CategoriaId,@Nombre,@Tipo,@Precio,@ImagenUrl,@Disponible); SELECT LAST_INSERT_ID();", i);
+        using var tx = db.BeginTransaction();
+        try
+        {
+            var parametros = new DynamicParameters();
+            parametros.Add("p_cadena_id", item.CadenaId);
+            parametros.Add("p_categoria_id", item.CategoriaId);
+            parametros.Add("p_nombre", item.Nombre);
+            parametros.Add("p_tipo", item.Tipo);
+            parametros.Add("p_precio", item.Precio);
+            parametros.Add("p_imagen_url", item.ImagenUrl);
+            parametros.Add("p_disponible", item.Disponible);
+            parametros.Add("p_id", dbType: DbType.Int32, direction: ParameterDirection.Output);
+            await db.ExecuteAsync("sp_guardar_item", parametros, tx, commandType: CommandType.StoredProcedure);
+            var id = parametros.Get<int>("p_id");
+            await GuardarComponentes(db, tx, id, item.Componentes);
+            tx.Commit();
+            return id;
+        }
+        catch
+        {
+            tx.Rollback();
+            throw;
+        }
     }
 
-    public async Task<bool> ActualizarItem(Item i)
+    public async Task<bool> ActualizarItem(Item item)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteAsync("UPDATE items SET categoria_id=@CategoriaId,nombre=@Nombre,tipo=@Tipo,precio=@Precio,imagen_url=@ImagenUrl,disponible=@Disponible WHERE id=@Id", i) > 0;
+        using var tx = db.BeginTransaction();
+        try
+        {
+            var filas = await db.ExecuteAsync("sp_actualizar_item", new { p_id = item.Id, p_categoria_id = item.CategoriaId, p_nombre = item.Nombre, p_tipo = item.Tipo, p_precio = item.Precio, p_imagen_url = item.ImagenUrl, p_disponible = item.Disponible }, tx, commandType: CommandType.StoredProcedure);
+            if (filas == 0)
+            {
+                tx.Rollback();
+                return false;
+            }
+            await db.ExecuteAsync("DELETE FROM combo_componentes WHERE combo_id=@id", new { id = item.Id }, tx);
+            await GuardarComponentes(db, tx, item.Id, item.Componentes);
+            tx.Commit();
+            return true;
+        }
+        catch
+        {
+            tx.Rollback();
+            throw;
+        }
+    }
+
+    private static async Task GuardarComponentes(IDbConnection db, IDbTransaction tx, int comboId, List<ComponenteCombo> componentes)
+    {
+        foreach (var componente in componentes)
+            await db.ExecuteAsync("INSERT INTO combo_componentes(combo_id,producto_id,cantidad) VALUES(@comboId,@ProductoId,@Cantidad)", new { comboId, componente.ProductoId, componente.Cantidad }, tx);
     }
 
     public async Task<bool> ExisteCliente(int clienteId)
@@ -80,26 +158,24 @@ public class Repositorio : IRepositorio
         return await db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM clientes WHERE id=@clienteId", new { clienteId }) > 0;
     }
 
-    public async Task<int> RegistrarPedido(Pedido p)
+    public async Task<int> RegistrarPedido(Pedido pedido)
     {
         using var db = _conexion.Crear();
-        using var tx = db.BeginTransaction();
-        try
-        {
-            var id = await db.ExecuteScalarAsync<int>("INSERT INTO pedidos(cliente_id,cadena_id,estado,total,fecha) VALUES(@ClienteId,@CadenaId,'CONFIRMADO',@Total,NOW()); SELECT LAST_INSERT_ID();", p, tx);
-            foreach (var l in p.Lineas)
-                await db.ExecuteAsync("INSERT INTO pedido_lineas(pedido_id,item_id,nombre, cantidad,precio_unitario) VALUES(@id,@ItemId,@Nombre,@Cantidad,@PrecioUnitario)", new { id, l.ItemId, l.Nombre, l.Cantidad, l.PrecioUnitario }, tx);
-            tx.Commit();
-            return id;
-        }
-        catch { tx.Rollback(); throw; }
+        var lineas = pedido.Lineas.Select(x => new { itemId = x.ItemId, nombre = x.Nombre, cantidad = x.Cantidad, precioUnitario = x.PrecioUnitario });
+        var parametros = new DynamicParameters();
+        parametros.Add("p_cliente_id", pedido.ClienteId);
+        parametros.Add("p_cadena_id", pedido.CadenaId);
+        parametros.Add("p_total", pedido.Total);
+        parametros.Add("p_lineas", JsonSerializer.Serialize(lineas));
+        parametros.Add("p_pedido_id", dbType: DbType.Int32, direction: ParameterDirection.Output);
+        await db.ExecuteAsync("sp_registrar_pedido", parametros, commandType: CommandType.StoredProcedure);
+        return parametros.Get<int>("p_pedido_id");
     }
 
     public async Task<IEnumerable<Pedido>> ListarPedidos(int clienteId)
     {
         using var db = _conexion.Crear();
-        var pedidos = await db.QueryAsync<Pedido>("SELECT id,cliente_id AS ClienteId,cadena_id AS CadenaId,estado,total,fecha FROM pedidos WHERE cliente_id=@clienteId ORDER BY id DESC", new { clienteId });
-        return pedidos;
+        return await db.QueryAsync<Pedido>("SELECT id,cliente_id AS ClienteId,cadena_id AS CadenaId,estado,total,fecha FROM pedidos WHERE cliente_id=@clienteId ORDER BY id DESC", new { clienteId });
     }
 
     public async Task<Pedido?> ObtenerPedido(int id)
