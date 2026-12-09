@@ -29,13 +29,12 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Install MySQL client
-        run: sudo apt-get update && sudo apt-get install -y mysql-client
       - name: Prepare database
         run: |
-          mysql -h 127.0.0.1 -uroot -ptestpass < BaseDatos/01_ddl.sql
-          mysql -h 127.0.0.1 -uroot -ptestpass < BaseDatos/02_procedimientos.sql
-          mysql -h 127.0.0.1 -uroot -ptestpass < BaseDatos/03_datos_prueba.sql
+          MYSQL_CONTAINER=$(docker ps --filter "ancestor=mysql:8.4" --format "{{.ID}}" | head -n 1)
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot -ptestpass < BaseDatos/01_ddl.sql
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot -ptestpass < BaseDatos/02_procedimientos.sql
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot -ptestpass < BaseDatos/03_datos_prueba.sql
       - name: Restore
         run: dotnet restore McKingYa.sln
       - name: Build
