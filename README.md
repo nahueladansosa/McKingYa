@@ -1,2 +1,60 @@
-# McKingYa
-hacer el proyecto para aprobar las materias
+# McKingYa - Web API de pedidos
+
+Proyecto académico de Software 2 para Laboratorio de Objetos y Administración y Gestión de Bases de Datos.
+
+## Tecnologías
+- .NET SDK 10.0, destino net10.0 y ASP.NET Core 10 Minimal APIs.
+- MySQL 8.4 LTS con InnoDB.
+- Dapper 2.1.66 y MySqlConnector 2.4.0.
+
+## Arquitectura
+`McKingYa.API` recibe HTTP y devuelve JSON. `McKingYa.Servicios` contiene modelos, contratos y reglas de pedidos. `McKingYa.Persistencia` implementa el acceso a MySQL con Dapper.
+
+## Base de datos
+Ejecutar en este orden desde MySQL:
+1. `BaseDatos/01_ddl.sql`
+2. `BaseDatos/02_procedimientos.sql`
+3. `BaseDatos/03_datos_prueba.sql`
+
+Para generar un respaldo completo con rutinas:
+`mysqldump -u usuario -p --routines --databases mckingya > BaseDatos/backup.sql`
+
+Para restaurar:
+`mysql -u usuario -p < BaseDatos/backup.sql`
+
+## Configuración
+Copiar `McKingYa.API/appsettings.example.json` a `McKingYa.API/appsettings.json` y modificar los datos locales de conexión. No subir contraseñas reales.
+
+## Ejecución
+```bash
+dotnet restore
+dotnet build
+dotnet run --project McKingYa.API
+```
+OpenAPI: `/openapi/v1.json`.
+
+## Clientes ficticios
+- ID 1: Cliente Prueba Uno
+- ID 2: Cliente Prueba Dos
+
+## Ejemplo del pedido mínimo
+La vista previa y confirmación reciben `cadenaId`, `clienteId` y líneas con `itemId`, `cantidad` y `precioAceptado`. Para el caso mínimo se pueden solicitar dos combos de $3.200 y una limonada de $900: total $7.300. En la confirmación, repetir el precio aceptado de cada ítem.
+
+## Endpoints
+1. GET /api/cadenas
+2. GET /api/cadenas/{id}/catalogo
+3. GET /api/admin/cadenas
+4. POST /api/admin/cadenas
+5. PATCH /api/admin/cadenas/{id}
+6. GET /api/admin/cadenas/{id}/catalogo
+7. POST /api/admin/cadenas/{id}/categorias
+8. PATCH /api/admin/categorias/{id}
+9. POST /api/admin/cadenas/{id}/items
+10. PATCH /api/admin/items/{id}
+11. POST /api/pedidos/vista-previa
+12. POST /api/pedidos
+13. GET /api/pedidos?clienteId=1
+14. GET /api/pedidos/{id}
+
+## Estado de implementación
+La estructura inicial, scripts de esquema y datos, repositorios y rutas están incluidos. Antes de considerar la entrega validada, ejecutar compilación, pruebas automatizadas y pruebas de integración contra MySQL 8.4. El backup se genera en el entorno local con el comando indicado.
