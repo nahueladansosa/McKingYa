@@ -35,6 +35,16 @@ jobs:
           docker exec -i "$MYSQL_CONTAINER" mysql -uroot -ptestpass < BaseDatos/01_ddl.sql
           docker exec -i "$MYSQL_CONTAINER" mysql -uroot -ptestpass < BaseDatos/02_procedimientos.sql
           docker exec -i "$MYSQL_CONTAINER" mysql -uroot -ptestpass < BaseDatos/03_datos_prueba.sql
+      - name: Generate and restore a real SQL backup
+        run: |
+          MYSQL_CONTAINER=$(docker ps --filter "ancestor=mysql:8.4" --format "{{.ID}}" | head -n 1)
+          docker exec "$MYSQL_CONTAINER" mysqldump -uroot -ptestpass --routines --triggers --databases mckingya > /tmp/mckingya_ci_backup.sql
+          sed 's/`mckingya`/`mckingya_restore`/g' /tmp/mckingya_ci_backup.sql > /tmp/mckingya_ci_restore.sql
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot -ptestpass < /tmp/mckingya_ci_restore.sql
+          RESTORED_CLIENTS=$(docker exec "$MYSQL_CONTAINER" mysql -uroot -ptestpass -Nse "SELECT COUNT(*) FROM mckingya_restore.clientes")
+          RESTORED_ROUTINES=$(docker exec "$MYSQL_CONTAINER" mysql -uroot -ptestpass -Nse "SELECT COUNT(*) FROM information_schema.ROUTINES WHERE ROUTINE_SCHEMA='mckingya_restore'")
+          test "$RESTORED_CLIENTS" = "2"
+          test "$RESTORED_ROUTINES" -ge "7"
       - name: Restore
         run: dotnet restore McKingYa.sln
       - name: Build
