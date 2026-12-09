@@ -18,8 +18,10 @@ public class ServicioPedidos
         foreach (var solicitado in entrada.Items)
         {
             var item = await _repositorio.ObtenerItem(solicitado.ItemId);
-            if (item == null || !item.Disponible || item.CadenaId != entrada.CadenaId)
-                throw new InvalidOperationException("El producto no existe, no está disponible o pertenece a otra cadena.");
+            if (item == null)
+                throw new KeyNotFoundException("El producto indicado no existe.");
+            if (!item.Disponible || item.CadenaId != entrada.CadenaId)
+                throw new InvalidOperationException("El producto no está disponible o pertenece a otra cadena.");
 
             var linea = new LineaPedido
             {
