@@ -54,9 +54,10 @@ public class ServicioCatalogo
 
     public async Task<bool> ActualizarItem(Item item)
     {
-        ValidarItem(item);
         var existente = await _repositorio.ObtenerItem(item.Id);
         if (existente == null) return false;
+        item.CadenaId = existente.CadenaId;
+        ValidarItem(item);
         var categoria = await _repositorio.ObtenerCategoria(item.CategoriaId);
         if (categoria == null) throw new KeyNotFoundException("La categoría no existe.");
         if (categoria.CadenaId != existente.CadenaId)
