@@ -1,9 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Extensions.Configuration;
 using Xunit;
 
 namespace McKingYa.Pruebas.Integracion;
@@ -17,17 +15,8 @@ public class EndpointsHttpTests
         if (string.IsNullOrWhiteSpace(cadenaConexion))
             throw new InvalidOperationException("Configure MCKINGYA_TEST_CONNECTION para ejecutar las pruebas HTTP.");
 
-        await using var fabrica = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-        {
-            builder.ConfigureAppConfiguration((context, configuration) =>
-            {
-                configuration.AddInMemoryCollection(new Dictionary<string, string?>
-                {
-                    ["ConnectionStrings:MySql"] = cadenaConexion
-                });
-            });
-        });
-
+        Environment.SetEnvironmentVariable("ConnectionStrings__MySql", cadenaConexion);
+        await using var fabrica = new WebApplicationFactory<Program>();
         var cliente = fabrica.CreateClient();
 
         Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync("/api/cadenas")).StatusCode);
