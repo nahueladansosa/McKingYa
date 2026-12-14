@@ -10,6 +10,16 @@ Proyecto académico de Software 2 para Laboratorio de Objetos y Administración 
 ## Arquitectura
 `McKingYa.API` recibe HTTP y devuelve JSON. `McKingYa.Servicios` contiene modelos, contratos y reglas de pedidos. `McKingYa.Persistencia` implementa el acceso a MySQL con Dapper.
 
+## Organización del proyecto
+El repositorio está dividido en carpetas según la responsabilidad de cada parte:
+
+- `BaseDatos`: contiene los scripts SQL para crear las tablas, definir los procedimientos almacenados y cargar datos de prueba.
+- `McKingYa.API`: contiene el punto de entrada de la aplicación (`Program.cs`) y la configuración de la API.
+- `McKingYa.Persistencia`: contiene las clases encargadas de conectarse a MySQL y realizar las operaciones de acceso a datos.
+- `McKingYa.Servicios`: contiene los modelos, contratos y servicios que representan las operaciones del sistema.
+
+Esta separación permite encontrar más fácilmente cada parte del proyecto y mantener organizada la solución.
+
 ## Base de datos
 Ejecutar en este orden desde MySQL:
 1. `BaseDatos/01_ddl.sql`
