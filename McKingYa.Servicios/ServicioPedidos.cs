@@ -31,13 +31,7 @@ public class ServicioPedidos
                 throw new InvalidOperationException("El producto no existe, no está disponible o pertenece a otra cadena.");
             }
 
-            var linea = new LineaPedido
-            {
-                ItemId = item.Id,
-                Nombre = item.Nombre,
-                Cantidad = solicitado.Cantidad,
-                PrecioUnitario = item.Precio
-            };
+            var linea = CrearLineaPedido(item, solicitado.Cantidad);
             lineas.Add(linea);
             total += linea.Subtotal;
         }
@@ -47,6 +41,18 @@ public class ServicioPedidos
             Estado = "VISTA_PREVIA",
             Total = total,
             Lineas = lineas
+        };
+    }
+
+
+    private static LineaPedido CrearLineaPedido(Item item, int cantidad)
+    {
+        return new LineaPedido
+        {
+            ItemId = item.Id,
+            Nombre = item.Nombre,
+            Cantidad = cantidad,
+            PrecioUnitario = item.Precio
         };
     }
 
