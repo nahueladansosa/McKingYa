@@ -20,6 +20,15 @@ El repositorio está dividido en carpetas según la responsabilidad de cada part
 
 Esta separación permite encontrar más fácilmente cada parte del proyecto y mantener organizada la solución.
 
+## Métodos HTTP utilizados
+Los endpoints de la API utilizan distintos métodos HTTP según la operación que se necesita realizar:
+
+- `GET`: se utiliza para consultar información, por ejemplo, para listar las cadenas disponibles.
+- `POST`: se utiliza para enviar información y crear un registro, por ejemplo, para registrar un pedido.
+- `PATCH`: se utiliza para modificar algunos datos de un registro existente, por ejemplo, para actualizar una cadena.
+
+Estos métodos permiten identificar qué acción realiza cada endpoint.
+
 ## Base de datos
 Ejecutar en este orden desde MySQL:
 1. `BaseDatos/01_ddl.sql`
