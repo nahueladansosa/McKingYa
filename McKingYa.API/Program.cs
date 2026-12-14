@@ -9,33 +9,11 @@ builder.Services.AddScoped<IRepositorio, Repositorio>();
 builder.Services.AddScoped<ServicioPedidos>();
 
 var app = builder.Build();
+
 app.MapOpenApi();
 
-// Página inicial para comprobar que la API está iniciada y acceder a su documento OpenAPI.
-app.MapGet("/", () => Results.Content("""
-    <!doctype html>
-    <html lang="es">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>McKingYa API</title>
-        <style>
-            body { font-family: system-ui, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-            h1 { color: #b42318; }
-            a { color: #0969da; }
-            code { background: #f1f1f1; padding: 3px 6px; border-radius: 4px; }
-            .estado { color: #137333; font-weight: 600; }
-        </style>
-    </head>
-    <body>
-        <h1>McKingYa API</h1>
-        <p class="estado">La API está iniciada correctamente.</p>
-        <p>Este servicio expone endpoints para cadenas, catálogos y pedidos.</p>
-        <p>Para consultar las rutas disponibles, abrí el <a href="/openapi/v1.json">documento OpenAPI</a>.</p>
-        <p>Ejemplo de endpoint: <code>/api/cadenas</code></p>
-    </body>
-    </html>
-    """, "text/html; charset=utf-8"));
+// La raíz redirige al documento OpenAPI para evitar una página vacía.
+app.MapGet("/", () => Results.Redirect("/openapi/v1.json"));
 
 app.MapGet("/api/cadenas", async (IRepositorio r) => Results.Ok(await r.ListarCadenas(false)));
 app.MapGet("/api/cadenas/{id:int}/catalogo", async (int id, string? busqueda, int? categoriaId, IRepositorio r) =>
