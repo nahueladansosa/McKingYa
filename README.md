@@ -68,6 +68,9 @@ dotnet run --project McKingYa.API
 
 La documentación interactiva de la API está disponible en `/scalar`. El documento OpenAPI se publica en `/openapi/v1.json`.
 
+### ¿Qué es OpenAPI?
+OpenAPI es una descripción estructurada de las rutas de una API y de los datos que reciben y devuelven. Scalar utiliza esa descripción para mostrar la documentación de forma interactiva y facilitar la consulta de los endpoints.
+
 ## Clientes ficticios
 - ID 1: Cliente Prueba Uno
 - ID 2: Cliente Prueba Dos
