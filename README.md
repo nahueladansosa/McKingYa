@@ -151,6 +151,18 @@ Estas son las rutas principales incluidas en el proyecto:
 | GET | `/api/pedidos?clienteId=1` |
 | GET | `/api/pedidos/{id}` |
 
+## 📬 Códigos de respuesta HTTP
+
+Además de los datos, cada respuesta de una API incluye un código que ayuda a entender cómo salió la solicitud. Algunos códigos habituales son:
+
+- **200 – OK:** la solicitud se procesó correctamente.
+- **201 – Created:** se creó un recurso nuevo.
+- **400 – Bad Request:** los datos enviados no son válidos o la solicitud está mal formada.
+- **404 – Not Found:** no se encontró el recurso solicitado.
+- **500 – Internal Server Error:** ocurrió un problema inesperado en el servidor.
+
+Estos son significados generales de HTTP. El código concreto que devuelve cada ruta depende de cómo esté implementada esa operación.
+
 ## 📝 Estado del proyecto
 
 El repositorio incluye la estructura inicial, los scripts de base de datos, los repositorios y las rutas de la API.
