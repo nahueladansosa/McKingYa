@@ -49,6 +49,7 @@ app.MapPatch("/api/admin/categorias/{id:int}", async (int id, Categoria c, IRepo
 });
 app.MapPost("/api/admin/cadenas/{id:int}/items", async (int id, Item i, IRepositorio r) =>
 {
+    // Evita guardar productos con un precio menor que cero.
     if (i.Precio < 0) return Results.BadRequest("El precio no puede ser negativo.");
     i.CadenaId = id;
     var nuevoId = await r.GuardarItem(i);
