@@ -18,7 +18,7 @@ public class ServicioPedidos
         {
             throw new ArgumentException("El pedido no tiene productos.");
         }
-        if (entrada.Items.Any(x => x.Cantidad <= 0))
+        if (entrada.Items.Any(x => x is null || x.Cantidad <= 0))
         {
             throw new ArgumentException("Las cantidades deben ser positivas.");
         }
