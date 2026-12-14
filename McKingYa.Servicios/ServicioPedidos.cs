@@ -2,6 +2,9 @@ namespace McKingYa.Servicios;
 
 public class ServicioPedidos
 {
+    private const string EstadoVistaPrevia = "VISTA_PREVIA";
+    private const string EstadoConfirmado = "CONFIRMADO";
+
     private readonly IRepositorio _repositorio;
 
     public ServicioPedidos(IRepositorio repositorio)
@@ -38,7 +41,7 @@ public class ServicioPedidos
 
         return new ResultadoPedido
         {
-            Estado = "VISTA_PREVIA",
+            Estado = EstadoVistaPrevia,
             Total = total,
             Lineas = lineas
         };
@@ -84,7 +87,7 @@ public class ServicioPedidos
         return new ResultadoPedido
         {
             Numero = pedido.Id,
-            Estado = "CONFIRMADO",
+            Estado = EstadoConfirmado,
             Total = pedido.Total,
             Lineas = pedido.Lineas
         };
