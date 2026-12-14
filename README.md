@@ -143,6 +143,17 @@ Una vez iniciada, podés consultar la documentación interactiva desde **`/scala
 
 OpenAPI describe las rutas de la API y la información que cada una recibe y devuelve. Scalar toma esa descripción y la presenta en una página interactiva, donde es más cómodo revisar los endpoints y conocer cómo funcionan.
 
+## 🛠️ Si aparece algún error al ejecutar
+
+Si la aplicación no inicia como esperabas, podés revisar algunos puntos antes de continuar:
+
+- **Error al compilar:** comprobá que estés usando el SDK de .NET 10 y que se hayan restaurado las dependencias.
+- **No se puede conectar con MySQL:** revisá que el servidor esté iniciado y que los datos de conexión de `appsettings.json` sean correctos.
+- **No se encuentra una tabla o procedimiento:** verificá que hayas ejecutado los scripts SQL en el orden indicado en la sección de base de datos.
+- **No abre Scalar:** confirmá que la API siga ejecutándose y que estés usando la dirección local correcta con la ruta `/scalar`.
+
+Si el problema continúa, revisá el mensaje completo que aparece en la terminal: suele dar una pista sobre qué parte necesita atención.
+
 ## 👥 Clientes ficticios para las pruebas
 
 El proyecto incluye estos clientes de ejemplo:
