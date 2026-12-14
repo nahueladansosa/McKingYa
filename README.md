@@ -53,11 +53,19 @@ Para restaurar:
 Copiar `McKingYa.API/appsettings.example.json` a `McKingYa.API/appsettings.json` y modificar los datos locales de conexión. No subir contraseñas reales.
 
 ## Ejecución
+Desde la carpeta principal del repositorio, ejecutar:
+
 ```bash
 dotnet restore
 dotnet build
 dotnet run --project McKingYa.API
 ```
+
+### ¿Para qué sirve cada comando?
+- `dotnet restore`: descarga y prepara las dependencias que necesita el proyecto.
+- `dotnet build`: compila el código para comprobar que se pueda construir.
+- `dotnet run --project McKingYa.API`: inicia la aplicación de la API.
+
 La documentación interactiva de la API está disponible en `/scalar`. El documento OpenAPI se publica en `/openapi/v1.json`.
 
 ## Clientes ficticios
