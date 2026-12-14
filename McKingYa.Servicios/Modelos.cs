@@ -45,7 +45,7 @@ public class PedidoEntrada
 {
     public int CadenaId { get; set; }
     public int ClienteId { get; set; }
-    public List<LineaPedidoEntrada> Items { get; set; } = new();
+    public List<LineaPedidoEntrada> Items { get; set; } = new List<LineaPedidoEntrada>();
 }
 
 public class LineaPedido
