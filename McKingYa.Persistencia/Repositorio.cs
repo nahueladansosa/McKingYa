@@ -14,31 +14,41 @@ public class Repositorio : IRepositorio
     public async Task<IEnumerable<Cadena>> ListarCadenas(bool incluirInactivas)
     {
         using var db = _conexion.Crear();
-        return await db.QueryAsync<Cadena>("SELECT id, nombre, descripcion, activa AS Activa FROM cadenas WHERE (@incluir = 1 OR activa = 1)", new { incluir = incluirInactivas });
+        return await db.QueryAsync<Cadena>(
+            "SELECT id, nombre, descripcion, activa AS Activa FROM cadenas WHERE (@incluir = 1 OR activa = 1)",
+            new { incluir = incluirInactivas });
     }
 
     public async Task<Cadena?> ObtenerCadena(int id)
     {
         using var db = _conexion.Crear();
-        return await db.QueryFirstOrDefaultAsync<Cadena>("SELECT id, nombre, descripcion, activa AS Activa FROM cadenas WHERE id=@id", new { id });
+        return await db.QueryFirstOrDefaultAsync<Cadena>(
+            "SELECT id, nombre, descripcion, activa AS Activa FROM cadenas WHERE id=@id",
+            new { id });
     }
 
     public async Task<int> GuardarCadena(Cadena c)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteScalarAsync<int>("INSERT INTO cadenas(nombre, descripcion, activa) VALUES(@Nombre,@Descripcion,@Activa); SELECT LAST_INSERT_ID();", c);
+        return await db.ExecuteScalarAsync<int>(
+            "INSERT INTO cadenas(nombre, descripcion, activa) VALUES(@Nombre,@Descripcion,@Activa); SELECT LAST_INSERT_ID();",
+            c);
     }
 
     public async Task<bool> ActualizarCadena(Cadena c)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteAsync("UPDATE cadenas SET nombre=@Nombre, descripcion=@Descripcion, activa=@Activa WHERE id=@Id", c) > 0;
+        return await db.ExecuteAsync(
+            "UPDATE cadenas SET nombre=@Nombre, descripcion=@Descripcion, activa=@Activa WHERE id=@Id",
+            c) > 0;
     }
 
     public async Task<IEnumerable<Categoria>> ListarCategorias(int cadenaId, bool incluirInactivas)
     {
         using var db = _conexion.Crear();
-        return await db.QueryAsync<Categoria>("SELECT id, cadena_id AS CadenaId, nombre, activa AS Activa FROM categorias WHERE cadena_id=@cadenaId AND (@incluir=1 OR activa=1)", new { cadenaId, incluir = incluirInactivas });
+        return await db.QueryAsync<Categoria>(
+            "SELECT id, cadena_id AS CadenaId, nombre, activa AS Activa FROM categorias WHERE cadena_id=@cadenaId AND (@incluir=1 OR activa=1)",
+            new { cadenaId, incluir = incluirInactivas });
     }
 
     public async Task<int> GuardarCategoria(Categoria c)
