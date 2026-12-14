@@ -6,7 +6,10 @@ namespace McKingYa.Persistencia;
 public class Repositorio : IRepositorio
 {
     private readonly Conexion _conexion;
-    public Repositorio(Conexion conexion) { _conexion = conexion; }
+    public Repositorio(Conexion conexion)
+    {
+        _conexion = conexion;
+    }
 
     public async Task<IEnumerable<Cadena>> ListarCadenas(bool incluirInactivas)
     {
@@ -88,11 +91,20 @@ public class Repositorio : IRepositorio
         {
             var id = await db.ExecuteScalarAsync<int>("INSERT INTO pedidos(cliente_id,cadena_id,estado,total,fecha) VALUES(@ClienteId,@CadenaId,'CONFIRMADO',@Total,NOW()); SELECT LAST_INSERT_ID();", p, tx);
             foreach (var l in p.Lineas)
-                await db.ExecuteAsync("INSERT INTO pedido_lineas(pedido_id,item_id,nombre, cantidad,precio_unitario) VALUES(@id,@ItemId,@Nombre,@Cantidad,@PrecioUnitario)", new { id, l.ItemId, l.Nombre, l.Cantidad, l.PrecioUnitario }, tx);
+            {
+                await db.ExecuteAsync(
+                    "INSERT INTO pedido_lineas(pedido_id,item_id,nombre, cantidad,precio_unitario) VALUES(@id,@ItemId,@Nombre,@Cantidad,@PrecioUnitario)",
+                    new { id, l.ItemId, l.Nombre, l.Cantidad, l.PrecioUnitario },
+                    tx);
+            }
             tx.Commit();
             return id;
         }
-        catch { tx.Rollback(); throw; }
+        catch
+        {
+            tx.Rollback();
+            throw;
+        }
     }
 
     public async Task<IEnumerable<Pedido>> ListarPedidos(int clienteId)
