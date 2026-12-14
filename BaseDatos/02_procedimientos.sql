@@ -9,7 +9,8 @@ CREATE PROCEDURE sp_guardar_cadena(IN p_nombre VARCHAR(100), IN p_descripcion VA
 BEGIN
  INSERT INTO cadenas(nombre,descripcion,activa) VALUES(p_nombre,p_descripcion,p_activa);
  SET p_id = LAST_INSERT_ID();
-END$$
+END$
+-- Guarda una categoría asociada a una cadena y devuelve su identificador.
 CREATE PROCEDURE sp_guardar_categoria(IN p_cadena_id INT, IN p_nombre VARCHAR(100), IN p_activa BOOLEAN, OUT p_id INT)
 BEGIN
  INSERT INTO categorias(cadena_id,nombre,activa) VALUES(p_cadena_id,p_nombre,p_activa);
