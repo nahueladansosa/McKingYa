@@ -34,7 +34,12 @@ public class ServicioPedidos
             total += linea.Subtotal;
         }
 
-        return new ResultadoPedido { Estado = "VISTA_PREVIA", Total = total, Lineas = lineas };
+        return new ResultadoPedido
+        {
+            Estado = "VISTA_PREVIA",
+            Total = total,
+            Lineas = lineas
+        };
     }
 
     public async Task<ResultadoPedido> Confirmar(PedidoEntrada entrada)
@@ -58,6 +63,12 @@ public class ServicioPedidos
             Lineas = vista.Lineas
         };
         pedido.Id = await _repositorio.RegistrarPedido(pedido);
-        return new ResultadoPedido { Numero = pedido.Id, Estado = "CONFIRMADO", Total = pedido.Total, Lineas = pedido.Lineas };
+        return new ResultadoPedido
+        {
+            Numero = pedido.Id,
+            Estado = "CONFIRMADO",
+            Total = pedido.Total,
+            Lineas = pedido.Lineas
+        };
     }
 }
