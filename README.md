@@ -37,6 +37,11 @@ Algunas rutas reciben datos para indicar qué registro se quiere consultar o mod
 
 Estos parámetros permiten que una misma ruta pueda trabajar con distintos registros según los valores recibidos.
 
+## Formato JSON
+La API utiliza JSON para intercambiar información. JSON es un formato de texto que organiza los datos mediante pares de nombres y valores, y también permite agrupar listas de elementos.
+
+En una solicitud, el cliente puede enviar datos en JSON cuando el endpoint necesita recibir información. En una respuesta, la API puede devolver los datos consultados o el resultado de una operación en ese mismo formato.
+
 ## Base de datos
 Ejecutar en este orden desde MySQL:
 1. `BaseDatos/01_ddl.sql`
