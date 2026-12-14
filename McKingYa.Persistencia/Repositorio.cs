@@ -90,7 +90,7 @@ public class Repositorio : IRepositorio
     public async Task<bool> ExisteCliente(int clienteId)
     {
         using var db = _conexion.Crear();
-        return await db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM clientes WHERE id=@clienteId", new { clienteId }) > 0;
+        return await db.ExecuteScalarAsync<bool>("SELECT EXISTS(SELECT 1 FROM clientes WHERE id=@clienteId)", new { clienteId });
     }
 
     public async Task<int> RegistrarPedido(Pedido p)
