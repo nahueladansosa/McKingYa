@@ -29,6 +29,14 @@ Los endpoints de la API utilizan distintos métodos HTTP según la operación qu
 
 Estos métodos permiten identificar qué acción realiza cada endpoint.
 
+## Parámetros de las rutas
+Algunas rutas reciben datos para indicar qué registro se quiere consultar o modificar:
+
+- Los valores escritos entre llaves, como `{id}`, representan un parámetro de ruta. Por ejemplo, en `GET /api/pedidos/{id}`, se indica el identificador del pedido.
+- Los datos que aparecen después del signo `?` son parámetros de consulta. Por ejemplo, en `GET /api/pedidos?clienteId=1`, se utiliza `clienteId` para indicar de qué cliente se quieren consultar los pedidos.
+
+Estos parámetros permiten que una misma ruta pueda trabajar con distintos registros según los valores recibidos.
+
 ## Base de datos
 Ejecutar en este orden desde MySQL:
 1. `BaseDatos/01_ddl.sql`
