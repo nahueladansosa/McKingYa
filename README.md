@@ -109,6 +109,18 @@ Antes de ejecutar la aplicación, hay que configurar los datos de conexión a My
 
 **Importante:** no subas contraseñas reales ni datos privados de conexión al repositorio.
 
+## 📋 Antes de empezar
+
+Antes de poner en marcha McKingYa, asegurate de tener instaladas estas herramientas:
+
+- **.NET SDK 10:** necesario para restaurar, compilar y ejecutar la API.
+- **MySQL 8.4:** necesario para crear y utilizar la base de datos.
+- **Un editor de código:** por ejemplo, Visual Studio o Visual Studio Code, para revisar los archivos del proyecto.
+
+Podés comprobar si .NET está disponible abriendo una terminal y ejecutando `dotnet --version`. Para verificar el cliente de MySQL, podés ejecutar `mysql --version`.
+
+Si alguno de esos comandos no se reconoce, revisá que la herramienta esté instalada y agregada al PATH del sistema.
+
 ## ▶️ ¿Cómo ejecutar el proyecto?
 
 Abrí una terminal en la carpeta principal del repositorio y ejecutá estos comandos, uno por uno:
