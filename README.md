@@ -47,6 +47,20 @@ La API utiliza **JSON** para recibir y devolver información. Es un formato de t
 
 Por ejemplo, cuando una operación necesita recibir datos, el cliente puede enviarlos en formato JSON. Luego, la API procesa la solicitud y devuelve una respuesta con el resultado.
 
+## 🧪 ¿Cómo probar la API?
+
+Una vez que la aplicación esté en ejecución, podés usar **Scalar** para explorar las rutas disponibles y enviar solicitudes de prueba.
+
+Algunas recomendaciones para empezar:
+
+1. Abrí la dirección local de Scalar que muestra la aplicación al iniciarse, agregando `/scalar`.
+2. Elegí una ruta y revisá qué método HTTP utiliza.
+3. Si la operación necesita parámetros, completalos antes de enviarla.
+4. Para las rutas que reciben información, revisá el formato esperado del cuerpo JSON.
+5. Leé la respuesta y el código HTTP para saber cómo se procesó la solicitud.
+
+Conviene empezar por las rutas de consulta (`GET`) y utilizar datos de prueba válidos. Las operaciones que crean o modifican información pueden cambiar los datos de la base, así que es mejor probarlas en un entorno de desarrollo.
+
 ## 📖 Algunas palabras que vas a encontrar
 
 - **API:** permite que distintos programas se comuniquen entre sí.
