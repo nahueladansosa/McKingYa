@@ -70,7 +70,3 @@ CREATE TABLE pedido_lineas (
  CONSTRAINT fk_lineas_item FOREIGN KEY (item_id) REFERENCES items(id),
  CONSTRAINT chk_lineas_cantidad CHECK (cantidad > 0)
 ) ENGINE=InnoDB;
-uhuh
-
-
-iik
