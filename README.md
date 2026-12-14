@@ -31,7 +31,7 @@ dotnet restore
 dotnet build
 dotnet run --project McKingYa.API
 ```
-OpenAPI: `/openapi/v1.json`.
+La documentación interactiva de la API está disponible en `/scalar`. El documento OpenAPI se publica en `/openapi/v1.json`.
 
 ## Clientes ficticios
 - ID 1: Cliente Prueba Uno
