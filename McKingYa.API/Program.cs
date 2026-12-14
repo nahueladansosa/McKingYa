@@ -63,9 +63,18 @@ app.MapPatch("/api/admin/items/{id:int}", async (int id, Item i, IRepositorio r)
 });
 app.MapPost("/api/pedidos/vista-previa", async (PedidoEntrada p, ServicioPedidos s) =>
 {
-    try { return Results.Ok(await s.VistaPrevia(p)); }
-    catch (ArgumentException e) { return Results.BadRequest(e.Message); }
-    catch (InvalidOperationException e) { return Results.Conflict(e.Message); }
+    try
+    {
+        return Results.Ok(await s.VistaPrevia(p));
+    }
+    catch (ArgumentException e)
+    {
+        return Results.BadRequest(e.Message);
+    }
+    catch (InvalidOperationException e)
+    {
+        return Results.Conflict(e.Message);
+    }
 });
 app.MapPost("/api/pedidos", async (PedidoEntrada p, ServicioPedidos s) =>
 {
@@ -74,9 +83,18 @@ app.MapPost("/api/pedidos", async (PedidoEntrada p, ServicioPedidos s) =>
         var resultado = await s.Confirmar(p);
         return Results.Created($"/api/pedidos/{resultado.Numero}", resultado);
     }
-    catch (KeyNotFoundException e) { return Results.NotFound(e.Message); }
-    catch (ArgumentException e) { return Results.BadRequest(e.Message); }
-    catch (InvalidOperationException e) { return Results.Conflict(e.Message); }
+    catch (KeyNotFoundException e)
+    {
+        return Results.NotFound(e.Message);
+    }
+    catch (ArgumentException e)
+    {
+        return Results.BadRequest(e.Message);
+    }
+    catch (InvalidOperationException e)
+    {
+        return Results.Conflict(e.Message);
+    }
 });
 app.MapGet("/api/pedidos", async (int clienteId, IRepositorio r) => Results.Ok(await r.ListarPedidos(clienteId)));
 app.MapGet("/api/pedidos/{id:int}", async (int id, IRepositorio r) =>
