@@ -41,6 +41,12 @@ Algunas rutas necesitan recibir información para saber sobre qué registro trab
 - **Parámetro de ruta:** aparece entre llaves. Por ejemplo, en `GET /api/pedidos/{id}`, el valor de `id` indica qué pedido queremos consultar.
 - **Parámetro de consulta:** aparece después del signo `?`. Por ejemplo, en `GET /api/pedidos?clienteId=1`, `clienteId` permite indicar de qué cliente queremos ver los pedidos.
 
+## 🧭 Cómo leer una ruta
+
+Cuando veas una ruta con un valor entre llaves, como `/api/pedidos/{id}`, significa que tenés que reemplazar `{id}` por el identificador real del pedido que querés consultar.
+
+Por ejemplo, si el identificador es `5`, la dirección queda `/api/pedidos/5`. Las llaves son solo una forma de indicar que ahí va un valor; no se escriben al enviar la solicitud.
+
 ## 📦 Intercambio de información con JSON
 
 La API utiliza **JSON** para recibir y devolver información. Es un formato de texto que permite organizar datos con nombres y valores, y también representar listas.
