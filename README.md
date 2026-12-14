@@ -42,6 +42,12 @@ La API utiliza JSON para intercambiar información. JSON es un formato de texto 
 
 En una solicitud, el cliente puede enviar datos en JSON cuando el endpoint necesita recibir información. En una respuesta, la API puede devolver los datos consultados o el resultado de una operación en ese mismo formato.
 
+## Glosario básico
+- **API:** interfaz que permite que distintos programas se comuniquen entre sí.
+- **Endpoint:** dirección de la API que permite realizar una operación determinada.
+- **Solicitud (request):** mensaje que un cliente envía a la API para pedir información o realizar una acción.
+- **Respuesta (response):** mensaje que la API devuelve al cliente con el resultado de la solicitud.
+
 ## Base de datos
 Ejecutar en este orden desde MySQL:
 1. `BaseDatos/01_ddl.sql`
