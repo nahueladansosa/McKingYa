@@ -14,7 +14,7 @@ public class ServicioPedidos
 
     public async Task<ResultadoPedido> VistaPrevia(PedidoEntrada entrada)
     {
-        if (entrada.Items.Count == 0)
+        if (entrada.Items == null || entrada.Items.Count == 0)
         {
             throw new ArgumentException("El pedido no tiene productos.");
         }
