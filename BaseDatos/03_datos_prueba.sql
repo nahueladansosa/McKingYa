@@ -1,8 +1,8 @@
 USE mckingya;
 INSERT INTO clientes(id,nombre) VALUES (1,'Cliente Prueba Uno'),(2,'Cliente Prueba Dos');
 INSERT INTO cadenas(id,nombre,descripcion,activa) VALUES
-(1,'McKingYa Centro','Cadena de prueba Centro',TRUE),
-(2,'McKingYa Norte','Cadena de prueba Norte',TRUE);
+(1,'McKingYa Centro','Sucursal de ejemplo del Centro',TRUE),
+(2,'McKingYa Norte','Sucursal de ejemplo del Norte',TRUE);
 INSERT INTO categorias(id,cadena_id,nombre,activa) VALUES
 (1,1,'Combos',TRUE),(2,1,'Bebidas',TRUE),(3,1,'Hamburguesas',TRUE),
 (4,2,'Combos',TRUE),(5,2,'Bebidas',TRUE),(6,2,'Hamburguesas',TRUE);
