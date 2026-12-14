@@ -151,6 +151,18 @@ Estas son las rutas principales incluidas en el proyecto:
 | GET | `/api/pedidos?clienteId=1` |
 | GET | `/api/pedidos/{id}` |
 
+## 🔄 ¿Qué pasa cuando se hace una solicitud?
+
+A grandes rasgos, el recorrido de una solicitud dentro del proyecto es el siguiente:
+
+1. Un cliente (por ejemplo, una aplicación o una herramienta como Scalar) envía una solicitud a una ruta de la API.
+2. **McKingYa.API** recibe la solicitud y la dirige a la operación correspondiente.
+3. La lógica de **McKingYa.Servicios** se encarga de las reglas de esa operación.
+4. Cuando hace falta consultar o guardar información, **McKingYa.Persistencia** accede a MySQL.
+5. La API devuelve una respuesta al cliente, normalmente en formato JSON.
+
+Este esquema sirve para entender cómo se relacionan las partes del proyecto sin necesidad de conocer todavía todos los detalles del código.
+
 ## 📬 Códigos de respuesta HTTP
 
 Además de los datos, cada respuesta de una API incluye un código que ayuda a entender cómo salió la solicitud. Algunos códigos habituales son:
