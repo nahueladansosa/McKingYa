@@ -1,5 +1,6 @@
 using McKingYa.Persistencia;
 using McKingYa.Servicios;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
@@ -10,10 +11,12 @@ builder.Services.AddScoped<ServicioPedidos>();
 
 var app = builder.Build();
 
+// Genera el documento OpenAPI y publica la interfaz interactiva de Scalar.
 app.MapOpenApi();
+app.MapScalarApiReference(options => options.WithTitle("McKingYa API"));
 
-// La raíz redirige al documento OpenAPI para evitar una página vacía.
-app.MapGet("/", () => Results.Redirect("/openapi/v1.json"));
+// Al entrar a la dirección principal, abrir Scalar automáticamente.
+app.MapGet("/", () => Results.Redirect("/scalar"));
 
 app.MapGet("/api/cadenas", async (IRepositorio r) => Results.Ok(await r.ListarCadenas(false)));
 app.MapGet("/api/cadenas/{id:int}/catalogo", async (int id, string? busqueda, int? categoriaId, IRepositorio r) =>
