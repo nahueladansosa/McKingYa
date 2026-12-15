@@ -4,7 +4,7 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
-var cadenaConexion = builder.Configuration.GetConnectionString("MySql") ?? "Server=localhost;Database=mckingya;User ID=root;Password=;";
+var cadenaConexion = "Server=localhost;Port=3306;Database=mckingya;User ID=root;Password=nahuelsosa&3409;";
 builder.Services.AddSingleton(new Conexion(cadenaConexion));
 builder.Services.AddScoped<IRepositorio, Repositorio>();
 builder.Services.AddScoped<ServicioPedidos>();
