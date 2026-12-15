@@ -2,7 +2,7 @@
 
 ### API web para gestionar pedidos
 
-McKingYa es un proyecto académico que hice para las materias: Laboratorio y Gestión de Bases de Datos.
+McKingYa es un proyecto escolar que hice para las materias: Laboratorio y Gestión de Bases de Datos.
 
 La idea es tener una API para consultar cadenas, ver sus catálogos y gestionar pedidos.
 
@@ -45,12 +45,9 @@ También hay que configurar la conexión a MySQL en `McKingYa.API/appsettings.js
 Desde la carpeta principal del repositorio, abrir una terminal y ejecutar:
 
 ```bash
-dotnet restore
-dotnet build
-dotnet run --project McKingYa.API
+dotnet run --project .\McKingYa.API\McKingYa.API.csproj
 ```
 
-Cuando la API esté iniciada, se puede entrar a Scalar agregando `/scalar` a la dirección local que aparece en la terminal. Desde ahí se pueden revisar y probar las rutas.
 
 ## Algunas rutas de la API
 
