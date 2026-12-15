@@ -1,5 +1,6 @@
 using Dapper;
 using McKingYa.Servicios;
+using MySqlConnector;
 
 namespace McKingYa.Persistencia;
 
@@ -89,14 +90,18 @@ public class Repositorio : IRepositorio
 
     public async Task<bool> ExisteCliente(int clienteId)
     {
-        using var db = _conexion.Crear();
-        return await db.ExecuteScalarAsync<bool>("SELECT EXISTS(SELECT 1 FROM clientes WHERE id=@clienteId)", new { clienteId });
+        using var conexion = (MySqlConnection)_conexion.Crear();
+        await conexion.OpenAsync();
+        return await conexion.ExecuteScalarAsync<bool>("SELECT EXISTS(SELECT 1 FROM clientes WHERE id=@clienteId)",
+        new { clienteId }
+        );
     }
 
     public async Task<int> RegistrarPedido(Pedido p)
     {
-        using var db = _conexion.Crear();
-        using var tx = db.BeginTransaction();
+        using var db = (MySqlConnection)_conexion.Crear();
+        await db.OpenAsync();
+        using var tx = await db.BeginTransactionAsync();
         try
         {
             var id = await db.ExecuteScalarAsync<int>("INSERT INTO pedidos(cliente_id,cadena_id,estado,total,fecha) VALUES(@ClienteId,@CadenaId,'CONFIRMADO',@Total,NOW()); SELECT LAST_INSERT_ID();", p, tx);
