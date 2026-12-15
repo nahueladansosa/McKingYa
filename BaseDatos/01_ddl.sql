@@ -1,4 +1,3 @@
--- Crea la base de datos y define la codificación para admitir distintos caracteres.
 CREATE DATABASE IF NOT EXISTS mckingya CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE mckingya;
 
