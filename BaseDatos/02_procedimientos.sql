@@ -4,13 +4,11 @@ DROP PROCEDURE IF EXISTS sp_guardar_categoria;
 DROP PROCEDURE IF EXISTS sp_guardar_item;
 DROP PROCEDURE IF EXISTS sp_registrar_pedido;
 DELIMITER //
--- Guarda una cadena nueva y devuelve el identificador que se le asignó.
 CREATE PROCEDURE sp_guardar_cadena(IN p_nombre VARCHAR(100), IN p_descripcion VARCHAR(255), IN p_activa BOOLEAN, OUT p_id INT)
 BEGIN
  INSERT INTO cadenas(nombre,descripcion,activa) VALUES(p_nombre,p_descripcion,p_activa);
  SET p_id = LAST_INSERT_ID();
 END//
--- Guarda una categoría asociada a una cadena y devuelve su identificador.
 CREATE PROCEDURE sp_guardar_categoria(IN p_cadena_id INT, IN p_nombre VARCHAR(100), IN p_activa BOOLEAN, OUT p_id INT)
 BEGIN
  INSERT INTO categorias (cadena_id, nombre, activa)
