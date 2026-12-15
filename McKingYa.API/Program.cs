@@ -10,12 +10,8 @@ builder.Services.AddScoped<IRepositorio, Repositorio>();
 builder.Services.AddScoped<ServicioPedidos>();
 
 var app = builder.Build();
-
-// Genera el documento OpenAPI y publica la interfaz interactiva de Scalar.
 app.MapOpenApi();
 app.MapScalarApiReference(options => options.WithTitle("McKingYa API"));
-
-// Al entrar a la dirección principal, abrir Scalar automáticamente.
 app.MapGet("/", () => Results.Redirect("/scalar"));
 
 app.MapGet(
@@ -53,7 +49,6 @@ app.MapPatch("/api/admin/categorias/{id:int}", async (int id, Categoria c, IRepo
 });
 app.MapPost("/api/admin/cadenas/{id:int}/items", async (int id, Item i, IRepositorio r) =>
 {
-    // Evita guardar productos con un precio menor que cero.
     if (i.Precio < 0) return Results.BadRequest("El precio no puede ser negativo.");
     i.CadenaId = id;
     var nuevoId = await r.GuardarItem(i);
