@@ -1,6 +1,3 @@
--- Respaldo reproducible del esquema, rutinas y datos de prueba de McKingYa.
--- Para un respaldo real de una base en uso, ejecutar:
--- mysqldump -u usuario -p --routines --triggers --databases mckingya > backup.sql
 CREATE DATABASE IF NOT EXISTS mckingya CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE mckingya;
 
