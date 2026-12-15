@@ -2,7 +2,7 @@
 
 ### API web para gestionar pedidos
 
-McKingYa es un proyecto académico que hice para las materias Software 2, Laboratorio de Objetos y Administración y Gestión de Bases de Datos.
+McKingYa es un proyecto académico que hice para las materias: Laboratorio y Gestión de Bases de Datos.
 
 La idea es tener una API para consultar cadenas, ver sus catálogos y gestionar pedidos.
 
@@ -38,7 +38,7 @@ Para ejecutar el proyecto necesitás:
 - MySQL 8.4
 - Visual Studio o Visual Studio Code (o algún editor de código)
 
-También hay que configurar la conexión a MySQL en `McKingYa.API/appsettings.json`, tomando como referencia `appsettings.example.json`. No se deben subir contraseñas reales a GitHub.
+También hay que configurar la conexión a MySQL en `McKingYa.API/appsettings.json`, tomando como referencia `appsettings.example.json`.
 
 ## Cómo ejecutar
 
@@ -74,8 +74,7 @@ Cuando llega una solicitud, la API la recibe y se comunica con la parte de servi
 
 ## Estado del proyecto
 
-El proyecto cuenta con la estructura principal, los scripts de base de datos y las rutas de la API. Todavía falta terminar de comprobar su funcionamiento completo con MySQL y realizar las pruebas correspondientes.
+El proyecto cuenta con la estructura principal, los scripts de base de datos y las rutas de la API.
 
----
 
 McKingYa - Proyecto académico de una API web para gestionar pedidos.
