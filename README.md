@@ -45,7 +45,7 @@ También hay que configurar la conexión a MySQL en `McKingYa.API/appsettings.js
 Desde la carpeta principal del repositorio, abrir una terminal y ejecutar:
 
 ```bash
-dotnet run --project .\McKingYa.API\McKingYa.API.csproj
+dotnet run --project .\McKingYa.API
 ```
 
 
