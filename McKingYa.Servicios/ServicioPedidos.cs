@@ -12,7 +12,7 @@ public class ServicioPedidos
         _repositorio = repositorio;
     }
 
-    public async Task<ResultadoPedido> VistaPrevia(PedidoEntrada entrada)
+    public ResultadoPedido VistaPrevia(PedidoEntrada entrada)
     {
         if (entrada.Items == null || entrada.Items.Count == 0)
         {
@@ -28,7 +28,7 @@ public class ServicioPedidos
 
         foreach (var solicitado in entrada.Items)
         {
-            var item = await _repositorio.ObtenerItem(solicitado.ItemId);
+            var item = _repositorio.ObtenerItem(solicitado.ItemId);
             if (item == null || !item.Disponible || item.CadenaId != entrada.CadenaId)
             {
                 throw new InvalidOperationException("El producto no existe, no está disponible o pertenece a otra cadena.");
@@ -47,7 +47,6 @@ public class ServicioPedidos
         };
     }
 
-
     private static LineaPedido CrearLineaPedido(Item item, int cantidad)
     {
         return new LineaPedido
@@ -59,17 +58,17 @@ public class ServicioPedidos
         };
     }
 
-    public async Task<ResultadoPedido> Confirmar(PedidoEntrada entrada)
+    public ResultadoPedido Confirmar(PedidoEntrada entrada)
     {
-        if (!await _repositorio.ExisteCliente(entrada.ClienteId))
+        if (!_repositorio.ExisteCliente(entrada.ClienteId))
         {
             throw new KeyNotFoundException("El cliente indicado no existe.");
         }
 
-        var vista = await VistaPrevia(entrada);
+        var vista = VistaPrevia(entrada);
         foreach (var solicitado in entrada.Items)
         {
-            var item = await _repositorio.ObtenerItem(solicitado.ItemId);
+            var item = _repositorio.ObtenerItem(solicitado.ItemId);
             if (item == null || item.Precio != solicitado.PrecioAceptado)
             {
                 throw new InvalidOperationException("El precio cambió. Solicite una nueva vista previa.");
@@ -83,7 +82,7 @@ public class ServicioPedidos
             Total = vista.Total,
             Lineas = vista.Lineas
         };
-        pedido.Id = await _repositorio.RegistrarPedido(pedido);
+        pedido.Id = _repositorio.RegistrarPedido(pedido);
         return new ResultadoPedido
         {
             Numero = pedido.Id,
